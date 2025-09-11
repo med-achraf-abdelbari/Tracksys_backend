@@ -13,10 +13,10 @@ export class CreatePieceDto {
   @IsNotEmpty()
   name: string;
 
-  @ApiProperty({ description: 'Description of the piece' })
+  @ApiPropertyOptional({ description: 'Description of the piece' })
+  @IsOptional()
   @IsString()
-  @IsNotEmpty()
-  description: string;
+  description?: string;
 
   @ApiPropertyOptional({ description: 'Design file URL/path' })
   @IsOptional()

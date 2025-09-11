@@ -39,7 +39,7 @@ export class PiecesService {
     }
 
     if (projectId) {
-      query.projectId = new Types.ObjectId(projectId);
+      query.projectId = projectId; // Use string directly instead of converting to ObjectId
     }
 
     if (status) {
@@ -52,7 +52,6 @@ export class PiecesService {
 
     const pieces = await this.pieceModel
       .find(query)
-      .populate('materialId', 'material type shape')
       .populate('projectId', 'name')
       .populate('taskIds', 'name status progress')
       .skip(skip)
@@ -168,12 +167,12 @@ export class PiecesService {
   }
 
   async findByProject(projectId: string): Promise<Piece[]> {
-    if (!Types.ObjectId.isValid(projectId)) {
+    if (!projectId) {
       return [];
     }
 
     return await this.pieceModel
-      .find({ projectId: new Types.ObjectId(projectId) })
+      .find({ projectId: projectId }) // Use string directly
       .populate('materialId', 'material type shape')
       .populate('taskIds', 'name status progress')
       .exec();

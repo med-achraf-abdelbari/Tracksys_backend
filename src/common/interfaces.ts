@@ -45,7 +45,7 @@ export interface Piece {
   id: string;
   reference: string;
   name: string;
-  description: string;
+  description?: string;
   designFile: string;
   designPicture: string;
   materialId: string;
